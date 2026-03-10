@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="aha!" />
+  <meta name="theme-color" content="#0f0228" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" href="icon.png" />
+  <title>aha!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0228;
+      --bg2: #1a0533;
+      --gold: #ffd43b;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--d) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: var(--o); transform: scale(1); }
+    }
+
+    .floater {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.12;
+      animation: float var(--fd) ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 3rem 1rem 1.5rem;
+      animation: dropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-40px) scale(0.8); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .app-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      margin: 0 auto 1rem;
+      display: block;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      animation: dropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .logo {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(4rem, 18vw, 7rem);
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -2px;
+      text-shadow: 0 0 40px rgba(255, 212, 59, 0.6), 0 4px 0 rgba(0,0,0,0.3);
+      display: inline-block;
+    }
+    .logo .exclaim {
+      color: var(--gold);
+      display: inline-block;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .tagline {
+      color: rgba(255,255,255,0.7);
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    .stars-row {
+      font-size: 1.3rem;
+      margin-top: 0.4rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .grid-wrapper {
+      position: relative;
+      z-index: 10;
+      padding: 1rem 1.2rem 2rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-left: 0.2rem;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .game-card {
+      border-radius: 24px;
+      padding: 1.4rem 1rem 1.2rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+      animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+    .game-card:nth-child(1) { animation-delay: 0.1s; background: linear-gradient(145deg, #ff6b6b, #e03131); }
+    .game-card:nth-child(2) { animation-delay: 0.15s; background: linear-gradient(145deg, #ffa94d, #e67700); }
+    .game-card:nth-child(3) { animation-delay: 0.2s; background: linear-gradient(145deg, #69db7c, #2f9e44); }
+    .game-card:nth-child(4) { animation-delay: 0.25s; background: linear-gradient(145deg, #4dabf7, #1971c2); }
+    .game-card:nth-child(5) { animation-delay: 0.3s; background: linear-gradient(145deg, #da77f2, #9c36b5); }
+    .game-card:nth-child(6) { animation-delay: 0.35s; background: linear-gradient(145deg, #ff8787, #c92a2a); }
+    .game-card:nth-child(7) { animation-delay: 0.4s; background: linear-gradient(145deg, #63e6be, #0ca678); }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: scale(0.7) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 50%;
+      background: rgba(255,255,255,0.12);
+      border-radius: 22px 22px 50% 50%;
+    }
+
+    .game-card:active { transform: scale(0.94); }
+
+    .game-card .emoji {
+      font-size: clamp(2.4rem, 10vw, 3rem);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+    }
+
+    .game-card .title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1rem, 4vw, 1.15rem);
+      color: white;
+      text-align: center;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-card .badge {
+      background: rgba(0,0,0,0.2);
+      border-radius: 20px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-card.wide {
+      grid-column: span 2;
+      flex-direction: row;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+    }
+    .game-card.wide .emoji { font-size: clamp(2rem, 8vw, 2.5rem); }
+    .game-card.wide .title { font-size: clamp(1.1rem, 4.5vw, 1.3rem); }
+
+    .game-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      flex-direction: column;
+      background: #000;
+    }
+    .game-view.active { display: flex; }
+
+    .game-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1rem;
+      background: var(--bg2);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+      padding-top: max(0.6rem, env(safe-area-inset-top));
+    }
+
+    .back-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .back-btn:active { background: rgba(255,255,255,0.2); }
+
+    .toolbar-title {
+      font-family: 'Fredoka One', cursive;
+      color: white;
+      font-size: 1.1rem;
+      flex: 1;
+    }
+
+    .game-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: white;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 1rem 2.5rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .footer span { color: var(--gold); }
+
+    /* iOS install banner */
+    .install-banner {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      animation: slideUp 0.4s ease both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .install-banner.show { display: flex; }
+    .install-banner .icon { font-size: 1.8rem; flex-shrink: 0; }
+    .install-banner .text { flex: 1; color: white; font-size: 0.8rem; font-weight: 700; line-height: 1.4; }
+    .install-banner .text span { color: var(--gold); }
+    .install-banner .close-btn {
+      background: none; border: none; color: rgba(255,255,255,0.5);
+      font-size: 1.2rem; cursor: pointer; padding: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="floater" style="top:10%;left:5%;--fd:4s">🌟</div>
+  <div class="floater" style="top:20%;right:8%;--fd:5s">🎈</div>
+  <div class="floater" style="top:60%;left:3%;--fd:6s">🎉</div>
+  <div class="floater" style="top:75%;right:5%;--fd:3.5s">⭐</div>
+  <div class="floater" style="top:40%;right:2%;--fd:4.5s">🌈</div>
+
+  <div id="home">
+    <div class="header">
+      <img src="icon.png" alt="aha!" class="app-icon" />
+      <div class="logo">aha<span class="exclaim">!</span></div>
+      <div class="tagline">Learning games for curious kids</div>
+      <div class="stars-row">⭐ ⭐ ⭐ ⭐ ⭐</div>
+    </div>
+
+    <div class="grid-wrapper">
+      <div class="section-label">🎮 Pick a game</div>
+      <div class="game-grid" id="gameGrid">
+
+        <a class="game-card" onclick="openGame('Animal Parade 🐘', 'https://animalparade-nine.vercel.app')">
+          <div class="emoji">🐘</div>
+          <div class="title">Animal Parade</div>
+          <div class="badge">Numbers</div>
+        </a>
+
+        <a class="game-card" onclick="openGame('Number Carnival 🎪', 'https://numbercarnival.vercel.app')">
+          <div class="emoji">🎪</div>
+          <div class="title">Number Carnival</div>
+          <div class="badge">Counting</div>
+        </a>
+
+        <a class="game-card" onclick="openGame('Number Memory 🧠', 'https://numbermemory.vercel.app')">
+          <div class="emoji">🧠</div>
+          <div class="title">Number Memory</div>
+          <div class="badge">Memory</div>
+        </a>
+
+        <a class="game-card" onclick="openGame('Number Tracing ✏️', 'https://numbertracing.vercel.app')">
+          <div class="emoji">✏️</div>
+          <div class="title">Number Tracing</div>
+          <div class="badge">Writing</div>
+        </a>
+
+        <a class="game-card" onclick="openGame('Number Train 🚂', 'https://numbertrain.vercel.app')">
+          <div class="emoji">🚂</div>
+          <div class="title">Number Train</div>
+          <div class="badge">Sequencing</div>
+        </a>
+
+        <a class="game-card" onclick="openGame('Pizza Chef 🍕', 'https://pizzagame-umber.vercel.app')">
+          <div class="emoji">🍕</div>
+          <div class="title">Pizza Chef</div>
+          <div class="badge">Counting</div>
+        </a>
+
+        <a class="game-card wide" onclick="openGame('Star Collector ⭐', 'https://starcollector-seven.vercel.app')">
+          <div class="emoji">⭐</div>
+          <div class="title">Star Collector Sky</div>
+          <div class="badge">Numbers</div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="footer">Made with ❤️ by <span>aha!</span></div>
+  </div>
+
+  <!-- Game Viewer -->
+  <div class="game-view" id="gameView">
+    <div class="game-toolbar">
+      <button class="back-btn" onclick="closeGame()">←</button>
+      <div class="toolbar-title" id="gameTitle">Game</div>
+    </div>
+    <iframe class="game-frame" id="gameFrame" src="" allowfullscreen></iframe>
+  </div>
+
+  <!-- iOS Install Banner -->
+  <div class="install-banner" id="installBanner">
+    <div class="icon">📲</div>
+    <div class="text">Add <span>aha!</span> to your home screen! Tap <span>Share</span> then <span>Add to Home Screen</span></div>
+    <button class="close-btn" onclick="dismissBanner()">✕</button>
+  </div>
+
+  <script>
+    // Stars
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 3 + 1;
+      s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.4+Math.random()*0.6};animation-delay:${Math.random()*4}s;`;
+      starsEl.appendChild(s);
+    }
+
+    // Game open/close
+    function openGame(name, url) {
+      history.pushState({ game: true }, '', '');
+      document.getElementById('gameTitle').textContent = name;
+      document.getElementById('gameFrame').src = url;
+      document.getElementById('gameView').classList.add('active');
+      document.getElementById('home').style.display = 'none';
+    }
+
+    function closeGame() {
+      document.getElementById('gameView').classList.remove('active');
+      document.getElementById('home').style.display = 'block';
+      document.getElementById('gameFrame').src = '';
+    }
+
+    window.addEventListener('popstate', closeGame);
+
+    // iOS install prompt
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.navigator.standalone;
+    const dismissed = sessionStorage.getItem('bannerDismissed');
+
+    if (isIOS && !isStandalone && !dismissed) {
+      setTimeout(() => {
+        document.getElementById('installBanner').classList.add('show');
+      }, 2000);
+    }
+
+    function dismissBanner() {
+      document.getElementById('installBanner').classList.remove('show');
+      sessionStorage.setItem('bannerDismissed', 'true');
+    }
+  </script>
+</body>
+</html>

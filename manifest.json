@@ -1,0 +1,18 @@
+{
+  "name": "aha! Learning Games",
+  "short_name": "aha!",
+  "description": "Fun learning games for curious kids",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f0228",
+  "theme_color": "#0f0228",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
